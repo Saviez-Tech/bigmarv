@@ -45,19 +45,15 @@ export default function ViewBreakdownScreen() {
 
     return (
         <SafeAreaView style={styles.container}>
-            <ScrollView showsVerticalScrollIndicator={false}>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
 
-                {/* ── Purple top section with back button inside ── */}
+                {/* ── Purple top section ── */}
                 <View style={styles.topSection}>
-                    {/* Back button inside the purple section */}
-                    <TouchableOpacity
-                        style={styles.backBtn}
-                        onPress={() => router.back()}
-                    >
+                    <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
                         <Text style={styles.backIcon}>‹</Text>
                     </TouchableOpacity>
 
-                    {/* Currency + balance */}
+                    {/* Currency pill */}
                     <TouchableOpacity style={styles.currencyPill}>
                         <Text style={styles.currencyFlag}>🇺🇸</Text>
                         <Text style={styles.currencyText}>US Dollar</Text>
@@ -66,32 +62,32 @@ export default function ViewBreakdownScreen() {
 
                     <Text style={styles.balanceAmount}>$380.50</Text>
                     <Text style={styles.balanceLabel}>Available Balance</Text>
-                </View>
 
-                {/* ── Withdrawal date + countdown ── */}
-                <View style={styles.withdrawalRow}>
-                    <View>
-                        <Text style={styles.withdrawalLabel}>Next Withdrawal Date</Text>
-                        <Text style={styles.withdrawalDate}>29th March, 2026</Text>
-                    </View>
-                    <View style={styles.countdownSection}>
-                        <Text style={styles.countdownLabel}>Time remaining</Text>
-                        <View style={styles.countdownUnits}>
-                            <CountdownUnit value={days} label="Days" />
-                            <CountdownUnit value={hrs} label="Hrs" />
-                            <CountdownUnit value={mins} label="Mins" />
+                    {/* Withdrawal date + countdown — inside purple section */}
+                    <View style={styles.withdrawalRow}>
+                        <View>
+                            <Text style={styles.withdrawalLabel}>Next Withdrawal Date</Text>
+                            <Text style={styles.withdrawalDate}>29th March, 2026</Text>
+                        </View>
+                        <View style={styles.countdownSection}>
+                            <Text style={styles.countdownLabel}>Time remaining</Text>
+                            <View style={styles.countdownUnits}>
+                                <CountdownUnit value={days} label="Days" />
+                                <CountdownUnit value={hrs} label="Hrs" />
+                                <CountdownUnit value={mins} label="Mins" />
+                            </View>
                         </View>
                     </View>
                 </View>
 
-                {/* ── Category Earnings Breakdown pill ── */}
-                <View style={styles.breakdownHeader}>
-                    <Text style={styles.breakdownHeaderText}>Category Earnings Breakdown</Text>
+                {/* ── Category Earnings Breakdown — solid lavender pill ── */}
+                <View style={styles.breakdownPill}>
+                    <Text style={styles.breakdownPillText}>Category Earnings Breakdown</Text>
                 </View>
 
-                {/* ── Grid ── */}
+                {/* ── Earnings grid ── */}
                 <View style={styles.grid}>
-                    {/* Views — full width */}
+                    {/* Views full width */}
                     <TouchableOpacity style={styles.cardFull} activeOpacity={0.8}>
                         <View style={styles.cardContent}>
                             <Text style={styles.cardAmount}>{CATEGORIES[0].amount}</Text>
@@ -101,7 +97,7 @@ export default function ViewBreakdownScreen() {
                         <Text style={styles.cardArrow}>›</Text>
                     </TouchableOpacity>
 
-                    {/* 2-column rows */}
+                    {/* 2-col rows */}
                     <View style={styles.gridRow}>
                         {CATEGORIES.slice(1, 3).map(cat => (
                             <View key={cat.id} style={styles.cardHalf}>
@@ -139,81 +135,49 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: '#0F0F0F',
-    },
+    container: { flex: 1, backgroundColor: '#0F0F0F' },
+    scroll: { paddingBottom: 100 },
 
-    // Purple top section — back button lives here
+    // Purple top section
     topSection: {
         backgroundColor: '#2D0A6B',
+        paddingHorizontal: Spacing.lg,
         paddingTop: Spacing.md,
         paddingBottom: Spacing.xl,
-        paddingHorizontal: Spacing.lg,
-        alignItems: 'center',
     },
     backBtn: {
-        width: 40,
-        height: 40,
-        borderRadius: 12,
+        width: 40, height: 40, borderRadius: 12,
         backgroundColor: 'rgba(255,255,255,0.15)',
-        justifyContent: 'center',
-        alignItems: 'center',
-        alignSelf: 'flex-start',          // left-aligned
+        justifyContent: 'center', alignItems: 'center',
         marginBottom: Spacing.lg,
     },
-    backIcon: {
-        color: '#fff',
-        fontSize: 24,
-        fontWeight: '300',
-        lineHeight: 28,
-        marginTop: -2,
-    },
+    backIcon: { color: '#fff', fontSize: 24, fontWeight: '300', lineHeight: 28, marginTop: -2 },
     currencyPill: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 5,
+        flexDirection: 'row', alignItems: 'center', gap: 5,
         backgroundColor: 'rgba(255,255,255,0.12)',
-        paddingHorizontal: 14,
-        paddingVertical: 7,
+        paddingHorizontal: 14, paddingVertical: 7,
         borderRadius: Radius.full,
+        alignSelf: 'center',
         marginBottom: Spacing.md,
     },
     currencyFlag: { fontSize: 16 },
     currencyText: { color: '#fff', fontSize: FontSizes.sm, fontWeight: '600' },
     currencyArrow: { color: 'rgba(255,255,255,0.65)', fontSize: 12 },
     balanceAmount: {
-        color: '#fff',
-        fontSize: 36,
-        fontWeight: '800',
-        letterSpacing: -0.5,
-        marginBottom: 4,
+        color: '#fff', fontSize: 36, fontWeight: '800',
+        letterSpacing: -0.5, textAlign: 'center', marginBottom: 4,
     },
     balanceLabel: {
-        color: 'rgba(255,255,255,0.65)',
-        fontSize: FontSizes.sm,
+        color: 'rgba(255,255,255,0.65)', fontSize: FontSizes.sm, textAlign: 'center',
+        marginBottom: Spacing.xl,
     },
 
-    // Withdrawal row
+    // Withdrawal row inside purple section
     withdrawalRow: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        paddingHorizontal: Spacing.lg,
-        paddingVertical: Spacing.lg,
-        backgroundColor: '#1A0A3A',
-        marginBottom: Spacing.md,
+        flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
     },
-    withdrawalLabel: {
-        color: 'rgba(255,255,255,0.55)',
-        fontSize: FontSizes.xs,
-        marginBottom: 4,
-    },
-    withdrawalDate: {
-        color: '#fff',
-        fontSize: FontSizes.md,
-        fontWeight: '700',
-    },
+    withdrawalLabel: { color: 'rgba(255,255,255,0.55)', fontSize: FontSizes.xs, marginBottom: 4 },
+    withdrawalDate: { color: '#fff', fontSize: FontSizes.md, fontWeight: '700' },
     countdownSection: { alignItems: 'flex-end' },
     countdownLabel: { color: 'rgba(255,255,255,0.55)', fontSize: FontSizes.xs, marginBottom: 4 },
     countdownUnits: { flexDirection: 'row', gap: 10 },
@@ -221,32 +185,26 @@ const styles = StyleSheet.create({
     countdownValue: { color: '#fff', fontSize: FontSizes.xl, fontWeight: '800', lineHeight: 26 },
     countdownUnitLabel: { color: 'rgba(255,255,255,0.55)', fontSize: 10 },
 
-    // Breakdown header pill
-    breakdownHeader: {
+    // ── Category Earnings Breakdown pill ──
+    // Solid lavender/light purple — matches design exactly
+    breakdownPill: {
         marginHorizontal: Spacing.lg,
+        marginTop: Spacing.lg,
         marginBottom: Spacing.lg,
-        backgroundColor: 'rgba(167,139,250,0.18)',
+        backgroundColor: '#C4B5FD',   // solid light purple
         borderRadius: Radius.lg,
-        paddingVertical: 14,
+        paddingVertical: 16,
         alignItems: 'center',
-        borderWidth: 1,
-        borderColor: 'rgba(167,139,250,0.25)',
     },
-    breakdownHeaderText: {
-        color: '#fff',
+    breakdownPillText: {
+        color: '#1E0050',              // dark purple text on light background
         fontSize: FontSizes.md,
         fontWeight: '700',
     },
 
     // Grid
-    grid: {
-        paddingHorizontal: Spacing.lg,
-        gap: Spacing.md,
-    },
-    gridRow: {
-        flexDirection: 'row',
-        gap: Spacing.md,
-    },
+    grid: { paddingHorizontal: Spacing.lg, gap: Spacing.md },
+    gridRow: { flexDirection: 'row', gap: Spacing.md },
     cardFull: {
         backgroundColor: Colors.surface,
         borderRadius: Radius.lg,
@@ -270,14 +228,9 @@ const styles = StyleSheet.create({
     cardAmount: { color: '#fff', fontSize: FontSizes.xl, fontWeight: '800', marginBottom: 3 },
     cardLabel: { color: Colors.textPrimary, fontSize: FontSizes.sm, fontWeight: '600', marginBottom: 2 },
     cardSub: { color: Colors.textSecondary, fontSize: FontSizes.xs, lineHeight: 15 },
-
     homeIndicator: {
-        width: 134,
-        height: 5,
-        borderRadius: 3,
+        width: 134, height: 5, borderRadius: 3,
         backgroundColor: 'rgba(255,255,255,0.2)',
-        alignSelf: 'center',
-        marginTop: Spacing.xl,
-        marginBottom: Spacing.xl,
+        alignSelf: 'center', marginTop: Spacing.xl,
     },
 });

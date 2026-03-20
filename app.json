@@ -40,7 +40,21 @@
         }
       ],
       "expo-video",
-      "expo-audio"
+      "expo-audio",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "BigMarv needs access to your photos to create posts.",
+          "savePhotosPermission": "Allow BigMarv to save photos.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "BigMarv needs access to your photos and videos to create posts."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

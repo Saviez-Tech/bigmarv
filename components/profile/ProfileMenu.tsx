@@ -45,6 +45,7 @@ export const ProfileMenu: React.FC<Props> = ({ visible, onClose }) => {
         onClose();
         router.push(route as any);
     };
+
     if (!visible) return null;
 
     return (
@@ -77,26 +78,10 @@ export const ProfileMenu: React.FC<Props> = ({ visible, onClose }) => {
                 {/* ── Business Tools ── */}
                 <Text style={styles.sectionTitle}>Business Tools</Text>
 
-                <MenuItem
-                    icon={<MoneyIcon />}
-                    label="Earning & Monetization"
-                    onPress={() => navigate('/(tabs)/earning')}
-                />
-                <MenuItem
-                    icon={<QuizIcon />}
-                    label="Quiz Hub"
-                    onPress={() => navigate('/quiz')}
-                />
-                <MenuItem
-                    icon={<ReferralIcon />}
-                    label="Referral System"
-                    onPress={() => navigate('/referral')}
-                />
-                <MenuItem
-                    icon={<GiftMenuIcon />}
-                    label="Gift System"
-                    onPress={() => navigate('/gifts')}
-                />
+                <MenuItem icon={<MoneyIcon />} label="Earning & Monetization" onPress={() => navigate('/(tabs)/earning')} />
+                <MenuItem icon={<QuizIcon />} label="Quiz Hub" onPress={() => navigate('/(tabs)/quiz')} />
+                <MenuItem icon={<ReferralIcon />} label="Referral System" onPress={() => navigate('/(tabs)/referral')} />
+                <MenuItem icon={<GiftMenuIcon />} label="Gift System" onPress={() => navigate('/(tabs)/gift-system')} />
 
                 {/* ── Divider ── */}
                 <View style={styles.sectionDivider} />
@@ -104,11 +89,7 @@ export const ProfileMenu: React.FC<Props> = ({ visible, onClose }) => {
                 {/* ── Account Configuration ── */}
                 <Text style={styles.sectionTitle}>Account Configuration</Text>
 
-                <MenuItem
-                    icon={<SettingsIcon />}
-                    label="System Settings"
-                    onPress={() => navigate('/settings')}
-                />
+                <MenuItem icon={<SettingsIcon />} label="System Settings" onPress={() => navigate('/(tabs)/settings')} />
             </Animated.View>
         </Modal>
     );
@@ -273,4 +254,3 @@ const styles = StyleSheet.create({
 
 // Need Platform for paddingTop
 import { Platform } from 'react-native';
-

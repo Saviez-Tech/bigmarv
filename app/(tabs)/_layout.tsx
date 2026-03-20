@@ -251,6 +251,14 @@ export default function TabLayout() {
       <Tabs.Screen name="earning" options={{ tabBarButton: () => null }} />
       <Tabs.Screen name="view-breakdown" options={{ tabBarButton: () => null }} />
       <Tabs.Screen name="view-transaction" options={{ tabBarButton: () => null }} />
+      <Tabs.Screen name="withdraw" options={{ tabBarButton: () => null }} />
+      <Tabs.Screen name="confirm-withdrawal" options={{ tabBarButton: () => null }} />
+      <Tabs.Screen name="withdrawal-success" options={{ tabBarButton: () => null }} />
+      <Tabs.Screen name="add-bank-account" options={{ tabBarButton: () => null }} />
+      <Tabs.Screen name="quiz" options={{ tabBarButton: () => null }} />
+      <Tabs.Screen name="quiz-result" options={{ tabBarButton: () => null }} />
+      <Tabs.Screen name="gift-system" options={{ tabBarButton: () => null }} />
+      <Tabs.Screen name="referral" options={{ tabBarButton: () => null }} />
     </Tabs>
   );
 }
